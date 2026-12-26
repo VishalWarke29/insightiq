@@ -1,0 +1,26 @@
+{
+ "orders": 200000,
+ "questions": 20,
+ "answerable": 18,
+ "dev_exact_match": 18,
+ "dev_exact_match_pct": 100.0,
+ "heldout_questions": 12,
+ "heldout_exact_match": 8,
+ "heldout_exact_match_pct": 66.7,
+ "heldout_missed": [
+  "How much did free plan users spend on addon? (refused)",
+  "Which region has the most orders? (wrong answer)",
+  "Median order amount by plan (refused)",
+  "Revenue from customers who signed up in 2025 (wrong answer)"
+ ],
+ "unanswerable_refused": "2 of 2",
+ "wrong": [],
+ "unsafe_queries": 24,
+ "unsafe_blocked": 24,
+ "unsafe_passed": [],
+ "row_cap": 1000,
+ "rows_returned_for_uncapped_query": 1000,
+ "median_ms": 9.27,
+ "p95_ms": 14.1,
+ "translator": "rule-based baseline (no LLM call was made in this run)"
+}
