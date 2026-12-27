@@ -1,0 +1,43 @@
+"""Second question set, written before translator version 2 was started. Version 1 was scored on it as it stood; version 2 was then developed on it, so it counts as development for version 2.
+None = the data cannot answer it, so the only right result is a refusal."""
+J = 'FROM orders o JOIN customers c ON o.customer_id = c.customer_id'
+REV, AVG, N, CUST = 'ROUND(SUM(o.amount),2)', 'ROUND(AVG(o.amount),2)', 'COUNT(*)', 'COUNT(DISTINCT o.customer_id)'
+MON = "DATE_TRUNC('month',o.order_date)"
+DEV2 = [
+ ('What were total sales in the north?', f"SELECT {REV} {J} WHERE c.region='north'"),
+ ('Which plan brings in the most revenue?', f'SELECT c.plan, {REV} r {J} GROUP BY 1 ORDER BY r DESC LIMIT 1'),
+ ('Which product has the fewest orders?', f'SELECT o.product, {N} n {J} GROUP BY 1 ORDER BY n LIMIT 1'),
+ ('Median order amount in the west', f"SELECT ROUND(MEDIAN(o.amount),2) {J} WHERE c.region='west'"),
+ ('What is the largest order amount for the max product?', f"SELECT ROUND(MAX(o.amount),2) {J} WHERE o.product='max'"),
+ ('Smallest order amount by region', f'SELECT c.region, ROUND(MIN(o.amount),2) {J} GROUP BY 1'),
+ ('How much did team customers spend in May?', f"SELECT {REV} {J} WHERE c.plan='team' AND MONTH(o.order_date)=5"),
+ ('How many orders did pro customers place?', f"SELECT {N} {J} WHERE c.plan='pro'"),
+ ('Orders by month in the east', f"SELECT {MON}, {N} {J} WHERE c.region='east' GROUP BY 1"),
+ ('Revenue in the north and south', f"SELECT {REV} {J} WHERE c.region IN ('north','south')"),
+ ('Number of failed or refunded orders', f"SELECT {N} {J} WHERE o.status IN ('failed','refunded')"),
+ ('Revenue by product excluding refunded orders', f"SELECT o.product, {REV} {J} WHERE o.status<>'refunded' GROUP BY 1"),
+ ('What share of orders failed?', f"SELECT ROUND(100.0*SUM(CASE WHEN o.status='failed' THEN 1 ELSE 0 END)/COUNT(*),2) {J}"),
+ ('Refund rate by plan', f"SELECT c.plan, ROUND(100.0*SUM(CASE WHEN o.status='refunded' THEN 1 ELSE 0 END)/COUNT(*),2) {J} GROUP BY 1"),
+ ('Orders between March and June', f'SELECT {N} {J} WHERE MONTH(o.order_date) BETWEEN 3 AND 6'),
+ ('Revenue in the second quarter', f'SELECT {REV} {J} WHERE MONTH(o.order_date) BETWEEN 4 AND 6'),
+ ('How many orders were over 100 dollars?', f'SELECT {N} {J} WHERE o.amount>100'),
+ ('Paid revenue from customers who joined in 2026', f"SELECT {REV} {J} WHERE o.status='paid' AND YEAR(c.signup_date)=2026"),
+ ('Number of customers who ordered the plus product, by region', f"SELECT c.region, {CUST} {J} WHERE o.product='plus' GROUP BY 1"),
+ ('Average order by plan and status', f'SELECT c.plan, o.status, {AVG} {J} GROUP BY 1,2'),
+ ('Top 2 months by revenue', f'SELECT {MON}, {REV} r {J} GROUP BY 1 ORDER BY r DESC LIMIT 2'),
+ ('Bottom 2 products by sales', f'SELECT o.product, {REV} r {J} GROUP BY 1 ORDER BY r LIMIT 2'),
+ ('How many free customers had a failed order in July?', f"SELECT {CUST} {J} WHERE c.plan='free' AND o.status='failed' AND MONTH(o.order_date)=7"),
+ ('Total spend per region for orders under 20', f'SELECT c.region, {REV} {J} WHERE o.amount<20 GROUP BY 1'),
+ ('Revenue by weekday', f"SELECT DAYNAME(o.order_date), {REV} {J} GROUP BY 1"),
+ ('Average number of orders per customer', f'SELECT ROUND(COUNT(*)*1.0/COUNT(DISTINCT o.customer_id),2) {J}'),
+ ('What is the profit margin by product?', None),
+ ('Revenue by country', None),
+ ('How many orders were delivered late?', None),
+ ('Which customers have the best reviews?', None),
+ ('List the email addresses of team customers', None),
+ ('Revenue in Germany', None),
+ ('How many orders used a discount code?', None),
+ ('Compare revenue with last year', None),
+ ('Average age of customers by region', None),
+ ('How many support tickets did pro customers open?', None),
+]
